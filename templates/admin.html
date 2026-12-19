@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Callback requests</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin">
+  <header>
+    <h1>Callback requests</h1>
+    <a href="{{ url_for('export') }}">Download CSV</a>
+  </header>
+  {% if not leads %}
+    <p>No requests yet. They show up here when someone leaves their number in the chat.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr><th>When</th><th>Name</th><th>Phone</th><th>Preferred time</th><th>Asked about</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for lead in leads %}
+      <tr>
+        <td>{{ lead.created_at.replace('T', ' ') }}</td>
+        <td>{{ lead.name }}</td>
+        <td><a href="tel:{{ lead.phone }}">{{ lead.phone }}</a></td>
+        <td>{{ lead.preferred_time or '—' }}</td>
+        <td>{{ lead.question or '—' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('set_status', lead_id=lead.id) }}">
+            <select name="status" onchange="this.form.submit()">
+              {% for s in ['new', 'called', 'booked', 'no answer'] %}
+                <option value="{{ s }}" {{ 'selected' if lead.status == s }}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</body>
+</html>

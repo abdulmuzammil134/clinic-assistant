@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maple Dental Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site">
+    <strong>Maple Dental Studio</strong>
+    <nav><a href="#">Treatments</a><a href="#">Our dentists</a><a href="#">Contact</a></nav>
+  </header>
+
+  <main class="hero">
+    <h1>Gentle dental care, six days a week</h1>
+    <p>Cleanings, root canals, braces and whitening. Ask the assistant in the corner about timings, fees or booking.</p>
+    <p class="demo-note">Demo site. Maple Dental Studio is a fictional clinic.</p>
+  </main>
+
+  <button id="chat-toggle" aria-expanded="false" aria-controls="chat">Ask us</button>
+
+  <section id="chat" hidden aria-label="Clinic assistant">
+    <div class="chat-head">
+      <span>Maple Dental assistant</span>
+      <button id="chat-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div id="messages" aria-live="polite">
+      <div class="msg bot">Hi! I can help with timings, fees, treatments and booking. What would you like to know?</div>
+    </div>
+    <form id="lead-form" hidden>
+      <p>Leave your details and the front desk will call you back.</p>
+      <input name="name" placeholder="Your name" autocomplete="name" required>
+      <input name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel" required>
+      <input name="preferred_time" placeholder="Preferred day/time (optional)">
+      <button type="submit">Request callback</button>
+    </form>
+    <form id="ask-form">
+      <input id="question" placeholder="Type your question" autocomplete="off" maxlength="500">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="{{ url_for('static', filename='widget.js') }}"></script>
+</body>
+</html>
